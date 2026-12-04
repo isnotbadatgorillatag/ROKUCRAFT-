@@ -5,14 +5,59 @@ A Minecraft **Java Edition 1.21.1** server (protocol **767**) written in BrightS
 You connect with the normal Minecraft client on your PC. No PC, Pi, proxy or relay does
 any simulation: the TV runs the protocol, world generation, physics, redstone and saving.
 
-> **Status: v0.1, not yet run on real hardware.** Everything here was built without access
-> to a Roku device or a BrightScript runtime. The code passes a static checker
-> (`tools/brs_lint.py`), and the byte-level encoders were verified against reference
-> implementations. Packet layouts were taken from 1.21.1 protocol data, and all game data
+> **Status: v0.1, runs on real hardware.** On 2026-12-04 it ran on a TCL 43S421 with a real
+> Minecraft 1.21.1 client: the player joined and played, with slight lag and latency, and chunks
+> loaded slowly. See "Field test results and real-world notes" below before sharing the server with
+> others. The code passes a static checker (`tools/brs_lint.py`), and all game data
 > (block states, items, recipes, registries, tags) is generated from Mojang's 1.21.1 data.
-> **Expect the first on-device run to show BrightScript runtime errors that need fixing.**
-> The Testing section explains how to find them quickly using the TV's debug console
-> and the included probe client.
+
+## Field test results and real-world notes
+
+**First on-device run (TCL 43S421, 2026-12-04):** it starts, and the Minecraft client joins and plays.
+Movement has slight lag and latency, and chunk loading is slow. Only this basic session has been
+tested so far. Still untested on hardware:
+
+* several players at once
+* redstone and pistons
+* furnaces and chests
+* mobs, combat, death and respawn
+* a save surviving a full TV reboot (not just closing the app)
+
+If one of these breaks, `telnet <TV-IP> 8085` shows the BrightScript error.
+
+**Other TVs and devices**
+
+* It should work on any Roku device installed through Developer Mode. That includes Roku TVs from
+  other brands (TCL, Hisense, Sharp, Philips and so on) and Roku sticks and boxes, because it only
+  uses standard Roku OS features (network sockets, the registry, files bundled with the app).
+* Lower-end or older Rokus have slower processors and less memory. On those, lower `viewDistance`,
+  `simulationDistance`, `maxLoadedChunks`, the mob caps and `maxPlayers` in `config.json`.
+* Samsung (Tizen), LG (webOS), Android/Google TV and Fire TV can't run it: BrightScript runs only
+  on Roku.
+* Each Roku can hold only one sideloaded developer app at a time. Anyone who wants the server on
+  their own TV has to sideload it the same way. Roku Channel Store certification is unlikely for a
+  game server.
+
+**Security (read before letting others join)**
+
+* **Every player can use admin commands.** There is no operator list yet, so anyone who joins can
+  use `/gamemode`, `/give`, `/kill`, `/tp` and `/setspawn`.
+* **Anyone can join under any name.** That's how offline mode works, so someone can log in under
+  another player's name and get that player's inventory. There is no whitelist yet.
+* **Keep it on your home network.** Do not port-forward 25565 to the internet: there is no login
+  check and no protection against abusive traffic.
+
+**Reducing lag and speeding up chunk loading**
+
+* Set `viewDistance` to 3. The server then builds about 40% fewer chunks (49 instead of 81).
+* Lower `chunksPerTickPerPlayer` to 1–2 if movement stutters while chunks load.
+* Lower the mob caps if TPS drops (watch the TV screen or `/stats`).
+
+**Planned improvements**
+
+* An operator list and a whitelist in `config.json`.
+* Keeping built chunk data in `cachefs:`, so revisited chunks load almost instantly until the TV reboots.
+* Spreading terrain generation across ticks, so a burst of chunk loading doesn't freeze gameplay.
 
 ---
 
@@ -195,7 +240,8 @@ The TV screen and `/stats` show TPS, average and max tick time, chunk generation
 network traffic, loaded chunks, entities and the saved size. `mcprobe` reports login, configuration and spawn times,
 and chunks per second.
 
-**No figures have been measured yet** (no device was available while writing this). Design estimates
+**No figures have been measured yet.** The first run on hardware showed slight lag and slow chunk loading,
+but no TPS or timing numbers were recorded. Design estimates
 for a quad-core ARM Roku TV running interpreted BrightScript, to compare against real numbers:
 
 | Operation | Expectation |
@@ -210,7 +256,10 @@ If TPS drops, lower `viewDistance` (3), `chunksPerTickPerPlayer` (1–2), and th
 
 ## 9. Known limitations / honest gaps
 
-* Not yet validated on a TCL 43S421: BrightScript runtime errors are likely on first launch (see §7.3).
+* Basic play works on a TCL 43S421, but movement has slight lag and chunks load slowly. Many systems are still
+  untested on hardware (see "Field test results and real-world notes").
+* No operator list or whitelist yet: every player can use admin commands, and offline mode lets anyone use any
+  name. LAN only.
 * Pressing Home stops the server (Roku has no background apps). Back is disabled to prevent accidents.
 * The durable save is limited by the Roku registry size (§6).
 * Missing vanilla systems: see the ❌ items in §5, notably comparators, hoppers, dispensers, droppers, observers,
