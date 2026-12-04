@@ -57,7 +57,7 @@ Developer Mode is a hidden Roku setting. It lets you install apps that aren't in
    That's **Home 3 times**, **Up 2 times**, then **Right, Left, Right, Left, Right**.
 3. A screen called **Developer Settings** (or "Developer Mode") appears.
    * If it doesn't appear, press Home and try the button order again more slowly.
-4. The screen shows a web address like `http://192.168.1.57`. This should match the IP address from Part 1.
+4. The screen shows a web address like `http://192.168.1.57`. This will vary as this ip address is an example. the IP address from Part 1 also is an example. only use the one on your device.
 5. Choose **Enable installer and restart** and press **OK**.
 6. A license agreement appears. Choose **I Agree**.
 7. The TV asks you to **make a password**.
@@ -75,9 +75,7 @@ Developer Mode is a hidden Roku setting. It lets you install apps that aren't in
 ## Part 3: Download the RokuCraft app file
 
 1. On your **computer**, open a web browser (Chrome, Edge, Firefox or Safari).
-2. Go to this address:
-
-   **https://github.com/isnotbadatgorillatag/ROKUCRAFT-/raw/main/dist/rokucraft.zip**
+2. Go to the releases, and download the rokucraft.zip file. not the source!
 
 3. A file called **`rokucraft.zip`** downloads, usually into your **Downloads** folder.
 4. **Do NOT unzip it and do NOT open it.** Leave it as it is. The TV needs the zip file exactly as you downloaded it.
@@ -109,7 +107,7 @@ The TV shows a dark screen with text like this:
 
 ```
 RokuCraft
-Server address:  192.168.1.57:25565     (Minecraft Java 1.21.1, offline mode)
+Server address:  (THE IP YOUR TV GAVE YOU):25565     (Minecraft Java 1.21.1, offline mode)
 TPS 20 | avg tick ... ms | players 0 | chunks loaded ...
 ```
 
@@ -225,7 +223,7 @@ Item names for `/give` use underscores, e.g. `oak_planks`, `iron_pickaxe`, `cook
 ## Part 9: Make it faster or change settings (optional, a bit more advanced)
 
 The settings are in a file called **`config.json`** inside the app.
-To change them you edit the file, rebuild the zip, and reinstall it.
+To change them you edit the file, recompress the folder, and reinstall it.
 
 ### Step 1: Get the project files
 1. Go to **https://github.com/isnotbadatgorillatag/ROKUCRAFT-**
