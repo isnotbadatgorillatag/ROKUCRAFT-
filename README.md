@@ -11,6 +11,9 @@ any simulation: the TV runs the protocol, world generation, physics, redstone an
 > others. The code passes a static checker (`tools/brs_lint.py`), and all game data
 > (block states, items, recipes, registries, tags) is generated from Mojang's 1.21.1 data.
 
+> 📘 **New to this? Read [GUIDE.md](GUIDE.md):** a step-by-step beginner guide from
+> "I have a Roku TV" to playing on it, with no programming needed.
+
 ## Field test results and real-world notes
 
 **First on-device run (TCL 43S421, 2026-12-04):** it starts, and the Minecraft client joins and plays.
@@ -89,7 +92,7 @@ connections on some firmware. **Step 1 of testing therefore checks exactly this*
    ```
    python tools/package.py
    ```
-   This writes `out/rokucraft.zip`. A prebuilt zip is already in `out/`.
+   This writes `out/rokucraft.zip`. A prebuilt copy is committed at `dist/rokucraft.zip`.
 3. **Sideload.** Open `http://<TV-IP>` in a browser, log in as `rokudev` with your dev password,
    choose *Upload* → `out/rokucraft.zip` → *Install*. Or from the command line:
    ```
