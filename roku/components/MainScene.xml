@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MainScene" extends="Scene">
+  <interface>
+    <field id="status" type="string" onChange="onStatus" />
+    <field id="log" type="string" onChange="onLog" />
+    <field id="saveRequest" type="boolean" alwaysNotify="true" />
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+  <children>
+    <Rectangle id="bg" width="1920" height="1080" color="0x1B1F24FF" />
+    <Rectangle id="bar" width="1920" height="120" color="0x3C8527FF" />
+    <Label id="title" translation="[80,30]" width="1760" height="60"
+           text="RokuCraft - Minecraft Java 1.21.1 server" color="0xFFFFFFFF">
+      <Font role="font" uri="font:BoldSystemFontFile" size="52" />
+    </Label>
+    <Label id="statusLabel" translation="[80,160]" width="1760" height="470" wrap="true"
+           color="0xE8E8E8FF" text="Starting...">
+      <Font role="font" uri="font:SystemFontFile" size="30" />
+    </Label>
+    <Label id="logTitle" translation="[80,650]" text="Server log" color="0x8FD16AFF">
+      <Font role="font" uri="font:BoldSystemFontFile" size="28" />
+    </Label>
+    <Label id="logLabel" translation="[80,695]" width="1760" height="360" wrap="true"
+           color="0xA8B0B8FF" text="">
+      <Font role="font" uri="font:SystemFontFile" size="24" />
+    </Label>
+  </children>
+</component>

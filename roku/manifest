@@ -1,0 +1,11 @@
+title=RokuCraft
+subtitle=Minecraft Java Edition 1.21.1 server
+major_version=0
+minor_version=1
+build_version=1
+mm_icon_focus_hd=pkg:/images/icon_focus_hd.png
+mm_icon_focus_fhd=pkg:/images/icon_focus_fhd.png
+splash_screen_fhd=pkg:/images/splash_fhd.png
+splash_color=#1B1F24
+splash_min_time=500
+ui_resolutions=fhd
